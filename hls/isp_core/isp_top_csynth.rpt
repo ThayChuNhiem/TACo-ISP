@@ -1,0 +1,186 @@
+
+
+================================================================
+== Vitis HLS Report for 'isp_top'
+================================================================
+* Date:           Mon Dec  7 15:22:27 2026
+
+* Version:        2022.2 (Build 3670227 on Oct 13 2022)
+* Project:        prj_isp_top
+* Solution:       sol_150mhz (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  6.67 ns|  4.866 ns|     1.80 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+---------+----------+
+    |  Latency (cycles) |   Latency (absolute)  |    Interval    | Pipeline |
+    |   min   |   max   |    min    |    max    |  min |   max   |   Type   |
+    +---------+---------+-----------+-----------+------+---------+----------+
+    |     5148|  2079620|  34.322 us|  13.865 ms|  5144|  2079618|  dataflow|
+    +---------+---------+-----------+-----------+------+---------+----------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------+---------------------------+---------+---------+-----------+-----------+------+---------+---------+
+        |                              |                           |  Latency (cycles) |   Latency (absolute)  |    Interval    | Pipeline|
+        |           Instance           |           Module          |   min   |   max   |    min    |    max    |  min |   max   |   Type  |
+        +------------------------------+---------------------------+---------+---------+-----------+-----------+------+---------+---------+
+        |stage_blc_dpc_nr_5x5_U0       |stage_blc_dpc_nr_5x5       |     4369|  2079617|  29.128 us|  13.865 ms|  4369|  2079617|       no|
+        |stage_demosaic_malvar_5x5_U0  |stage_demosaic_malvar_5x5  |     4362|  2079610|  29.081 us|  13.865 ms|  4362|  2079610|       no|
+        |stage_wb_ccm_lut_stats_U0     |stage_wb_ccm_lut_stats     |     5143|  2074647|  34.288 us|  13.832 ms|  5143|  2074647|       no|
+        +------------------------------+---------------------------+---------+---------+-----------+-----------+------+---------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      12|    -|
+|FIFO             |        -|     -|     396|     268|    -|
+|Instance         |       17|    23|    6394|   10637|    0|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      18|    -|
+|Register         |        -|     -|       2|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |       17|    23|    6792|   10935|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      288|  1248|  234240|  117120|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        5|     1|       2|       9|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------+---------------------------+---------+----+------+------+-----+
+    |           Instance           |           Module          | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +------------------------------+---------------------------+---------+----+------+------+-----+
+    |CTRL_s_axi_U                  |CTRL_s_axi                 |        1|   0|   904|  1335|    0|
+    |stage_blc_dpc_nr_5x5_U0       |stage_blc_dpc_nr_5x5       |        8|   5|  2163|  3699|    0|
+    |stage_demosaic_malvar_5x5_U0  |stage_demosaic_malvar_5x5  |        8|   3|  1231|  2804|    0|
+    |stage_wb_ccm_lut_stats_U0     |stage_wb_ccm_lut_stats     |        0|  15|  2096|  2799|    0|
+    +------------------------------+---------------------------+---------+----+------+------+-----+
+    |Total                         |                           |       17|  23|  6394| 10637|    0|
+    +------------------------------+---------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +--------------+---------+----+----+-----+------+-----+---------+
+    |     Name     | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +--------------+---------+----+----+-----+------+-----+---------+
+    |height_c_U    |        0|  99|   0|    -|     2|   32|       64|
+    |strm_raw_U    |        0|  99|   0|    -|    16|   32|      512|
+    |strm_rgb10_U  |        0|  99|   0|    -|    16|   64|     1024|
+    |width_c_U     |        0|  99|   0|    -|     2|   32|       64|
+    +--------------+---------+----+----+-----+------+-----+---------+
+    |Total         |        0| 396|   0|    0|    36|  160|     1664|
+    +--------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |                Variable Name               | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |ap_idle                                     |       and|   0|  0|   2|           1|           1|
+    |ap_sync_ready                               |       and|   0|  0|   2|           1|           1|
+    |stage_blc_dpc_nr_5x5_U0_ap_start            |       and|   0|  0|   2|           1|           1|
+    |stage_wb_ccm_lut_stats_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |ap_sync_stage_blc_dpc_nr_5x5_U0_ap_ready    |        or|   0|  0|   2|           1|           1|
+    |ap_sync_stage_wb_ccm_lut_stats_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                       |          |   0|  0|  12|           6|           6|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |                      Name                      | LUT| Input Size| Bits| Total Bits|
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_stage_blc_dpc_nr_5x5_U0_ap_ready    |   9|          2|    1|          2|
+    |ap_sync_reg_stage_wb_ccm_lut_stats_U0_ap_ready  |   9|          2|    1|          2|
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                           |  18|          4|    2|          4|
+    +------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------+---+----+-----+-----------+
+    |                      Name                      | FF| LUT| Bits| Const Bits|
+    +------------------------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_stage_blc_dpc_nr_5x5_U0_ap_ready    |  1|   0|    1|          0|
+    |ap_sync_reg_stage_wb_ccm_lut_stats_U0_ap_ready  |  1|   0|    1|          0|
+    +------------------------------------------------+---+----+-----+-----------+
+    |Total                                           |  2|   0|    2|          0|
+    +------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+-----------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++--------------------+-----+-----+------------+-----------------+--------------+
+|s_axi_CTRL_AWVALID  |   in|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_AWREADY  |  out|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_AWADDR   |   in|   11|       s_axi|             CTRL|         array|
+|s_axi_CTRL_WVALID   |   in|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_WREADY   |  out|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_WDATA    |   in|   32|       s_axi|             CTRL|         array|
+|s_axi_CTRL_WSTRB    |   in|    4|       s_axi|             CTRL|         array|
+|s_axi_CTRL_ARVALID  |   in|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_ARREADY  |  out|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_ARADDR   |   in|   11|       s_axi|             CTRL|         array|
+|s_axi_CTRL_RVALID   |  out|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_RREADY   |   in|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_RDATA    |  out|   32|       s_axi|             CTRL|         array|
+|s_axi_CTRL_RRESP    |  out|    2|       s_axi|             CTRL|         array|
+|s_axi_CTRL_BVALID   |  out|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_BREADY   |   in|    1|       s_axi|             CTRL|         array|
+|s_axi_CTRL_BRESP    |  out|    2|       s_axi|             CTRL|         array|
+|ap_clk              |   in|    1|  ap_ctrl_hs|          isp_top|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|          isp_top|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|          isp_top|  return value|
+|s_axis_TDATA        |   in|   16|        axis|  s_axis_V_data_V|       pointer|
+|s_axis_TKEEP        |   in|    2|        axis|  s_axis_V_keep_V|       pointer|
+|s_axis_TSTRB        |   in|    2|        axis|  s_axis_V_strb_V|       pointer|
+|s_axis_TUSER        |   in|    1|        axis|  s_axis_V_user_V|       pointer|
+|s_axis_TLAST        |   in|    1|        axis|  s_axis_V_last_V|       pointer|
+|s_axis_TID          |   in|    1|        axis|    s_axis_V_id_V|       pointer|
+|s_axis_TDEST        |   in|    1|        axis|  s_axis_V_dest_V|       pointer|
+|s_axis_TVALID       |   in|    1|        axis|  s_axis_V_dest_V|       pointer|
+|s_axis_TREADY       |  out|    1|        axis|  s_axis_V_dest_V|       pointer|
+|m_axis_TDATA        |  out|   24|        axis|  m_axis_V_data_V|       pointer|
+|m_axis_TKEEP        |  out|    3|        axis|  m_axis_V_keep_V|       pointer|
+|m_axis_TSTRB        |  out|    3|        axis|  m_axis_V_strb_V|       pointer|
+|m_axis_TUSER        |  out|    1|        axis|  m_axis_V_user_V|       pointer|
+|m_axis_TLAST        |  out|    1|        axis|  m_axis_V_last_V|       pointer|
+|m_axis_TID          |  out|    1|        axis|    m_axis_V_id_V|       pointer|
+|m_axis_TDEST        |  out|    1|        axis|  m_axis_V_dest_V|       pointer|
+|m_axis_TVALID       |  out|    1|        axis|  m_axis_V_dest_V|       pointer|
+|m_axis_TREADY       |   in|    1|        axis|  m_axis_V_dest_V|       pointer|
++--------------------+-----+-----+------------+-----------------+--------------+
+
